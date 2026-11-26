@@ -1,0 +1,2591 @@
+# Written by tools/cms.py from content/ — edit that, not this.
+{
+  "backend": {
+    "name": "github",
+    "repo": "OWNER/REPO",
+    "branch": "main",
+    "commit_messages": {
+      "update": "Content: {{path}} (edited in /cms/)",
+      "create": "Content: {{path}} (edited in /cms/)",
+      "delete": "Content: {{path}} removed (in /cms/)"
+    }
+  },
+  "site_url": "https://zaokalyamamah.online",
+  "display_url": "https://zaokalyamamah.online",
+  "media_folder": "overlay/assets/uploads",
+  "public_folder": "/assets/uploads",
+  "publish_mode": "simple",
+  "editor": {
+    "preview": false
+  },
+  "collections": [
+    {
+      "name": "settings",
+      "label": "الأسعار والتواصل",
+      "label_singular": "إعداد",
+      "icon": "sell",
+      "files": [
+        {
+          "name": "prices",
+          "label": "أسعار الباقات",
+          "file": "content/prices.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "branding",
+              "label": "الهوية والتصميم",
+              "widget": "object",
+              "collapsed": false,
+              "hint": "بالدولار الأمريكي. «يبدأ من» في الصفحة الرئيسية يُحسب من أقل باقة.",
+              "fields": [
+                {
+                  "name": "tier-starter",
+                  "label": "Starter",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                },
+                {
+                  "name": "tier-professional",
+                  "label": "Professional",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                },
+                {
+                  "name": "tier-advanced",
+                  "label": "Advanced",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "websites",
+              "label": "المواقع الإلكترونية",
+              "widget": "object",
+              "collapsed": false,
+              "hint": "بالدولار الأمريكي. «يبدأ من» في الصفحة الرئيسية يُحسب من أقل باقة.",
+              "fields": [
+                {
+                  "name": "web-landing",
+                  "label": "Landing Page",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                },
+                {
+                  "name": "web-business",
+                  "label": "Business Website",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                },
+                {
+                  "name": "web-professional",
+                  "label": "Professional Website",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "social",
+              "label": "إدارة وسائل التواصل",
+              "widget": "object",
+              "collapsed": false,
+              "hint": "بالدولار الأمريكي. «يبدأ من» في الصفحة الرئيسية يُحسب من أقل باقة.",
+              "fields": [
+                {
+                  "name": "soc-starter",
+                  "label": "Social Starter",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                },
+                {
+                  "name": "soc-pro",
+                  "label": "Social Pro",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                },
+                {
+                  "name": "soc-growth",
+                  "label": "Social Growth",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "marketing",
+              "label": "الإعلانات المدفوعة",
+              "widget": "object",
+              "collapsed": false,
+              "hint": "بالدولار الأمريكي. «يبدأ من» في الصفحة الرئيسية يُحسب من أقل باقة.",
+              "fields": [
+                {
+                  "name": "ads-starter",
+                  "label": "Ads Starter",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                },
+                {
+                  "name": "ads-growth",
+                  "label": "Ads Growth",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                },
+                {
+                  "name": "ads-performance",
+                  "label": "Ads Performance",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 1000000,
+                  "step": 1,
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "whatsapp",
+          "label": "رقم واتساب",
+          "file": "tools/config.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "whatsapp",
+              "label": "الرقم",
+              "widget": "string",
+              "required": true,
+              "hint": "أرقام فقط، بمفتاح الدولة ومن دون + أو مسافات. مثال: 971501234567",
+              "pattern": [
+                "^[1-9][0-9]{7,14}$",
+                "أرقام فقط بمفتاح الدولة، من 8 إلى 15 رقمًا، بلا + ولا مسافات"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "brands",
+          "label": "علامات من أعمالنا",
+          "file": "content/brands.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "brands",
+              "label": "العلامات",
+              "label_singular": "علامة",
+              "widget": "list",
+              "min": 3,
+              "max": 12,
+              "collapsed": true,
+              "summary": "{{fields.ar}} — {{fields.en}}",
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "string",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "studies",
+      "label": "دراسات الحالة",
+      "label_singular": "دراسة",
+      "icon": "auto_stories",
+      "description": "كلمات كل دراسة بالعربية والإنجليزية. الصور وترتيب الفصول ثابتة في الكود.",
+      "files": [
+        {
+          "name": "brand-identity-systems",
+          "label": "أنظمة الهوية البصرية",
+          "file": "content/studies/brand-identity-systems.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "card",
+              "label": "البطاقة في صفحة الأعمال",
+              "widget": "object",
+              "collapsed": true,
+              "fields": [
+                {
+                  "name": "category",
+                  "label": "التصنيف",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "string",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "name": "title",
+                  "label": "العنوان",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "string",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "name": "summary",
+                  "label": "الوصف المختصر",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "text",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "text",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "headline",
+              "label": "العنوان الرئيسي",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "string",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "standfirst",
+              "label": "المقدمة",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "chapters",
+              "label": "الفصول",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "problem",
+                  "label": "الفصل 1 · المشكلة",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "research",
+                  "label": "الفصل 2 · البحث",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "system",
+                  "label": "الفصل 3 · النظام",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "test",
+                  "label": "الفصل 4 · الاختبار",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "result",
+                  "label": "الفصل 5 · ما أنتجه",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "close",
+              "label": "الجملة الختامية",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "editorial-publication-design",
+          "label": "التصميم التحريري والمطبوعات",
+          "file": "content/studies/editorial-publication-design.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "card",
+              "label": "البطاقة في صفحة الأعمال",
+              "widget": "object",
+              "collapsed": true,
+              "fields": [
+                {
+                  "name": "category",
+                  "label": "التصنيف",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "string",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "name": "title",
+                  "label": "العنوان",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "string",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "name": "summary",
+                  "label": "الوصف المختصر",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "text",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "text",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "headline",
+              "label": "العنوان الرئيسي",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "string",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "standfirst",
+              "label": "المقدمة",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "chapters",
+              "label": "الفصول",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "reader",
+                  "label": "الفصل 1 · القارئ",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "content",
+                  "label": "الفصل 2 · المحتوى",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "grid",
+                  "label": "الفصل 3 · الشبكة",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "data",
+                  "label": "الفصل 4 · الأرقام",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "result",
+                  "label": "الفصل 5 · ما أنتجه",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "close",
+              "label": "الجملة الختامية",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "information-design",
+          "label": "تصميم المعلومات والسرد البصري",
+          "file": "content/studies/information-design.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "card",
+              "label": "البطاقة في صفحة الأعمال",
+              "widget": "object",
+              "collapsed": true,
+              "fields": [
+                {
+                  "name": "category",
+                  "label": "التصنيف",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "string",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "name": "title",
+                  "label": "العنوان",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "string",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "name": "summary",
+                  "label": "الوصف المختصر",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "text",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "text",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "headline",
+              "label": "العنوان الرئيسي",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "string",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "standfirst",
+              "label": "المقدمة",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "chapters",
+              "label": "الفصول",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "gap",
+                  "label": "الفصل 1 · الفجوة",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "question",
+                  "label": "الفصل 2 · السؤال",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "narrative",
+                  "label": "الفصل 3 · السرد",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "form",
+                  "label": "الفصل 4 · الشكل",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "result",
+                  "label": "الفصل 5 · ما أنتجه",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "close",
+              "label": "الجملة الختامية",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "digital-campaigns",
+          "label": "حملات التواصل الرقمي",
+          "file": "content/studies/digital-campaigns.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "card",
+              "label": "البطاقة في صفحة الأعمال",
+              "widget": "object",
+              "collapsed": true,
+              "fields": [
+                {
+                  "name": "category",
+                  "label": "التصنيف",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "string",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "name": "title",
+                  "label": "العنوان",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "string",
+                      "required": true
+                    }
+                  ]
+                },
+                {
+                  "name": "summary",
+                  "label": "الوصف المختصر",
+                  "widget": "object",
+                  "collapsed": false,
+                  "fields": [
+                    {
+                      "name": "ar",
+                      "label": "بالعربية",
+                      "widget": "text",
+                      "required": true
+                    },
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "widget": "text",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "headline",
+              "label": "العنوان الرئيسي",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "string",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "standfirst",
+              "label": "المقدمة",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "chapters",
+              "label": "الفصول",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "problem",
+                  "label": "الفصل 1 · المشكلة",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "direction",
+                  "label": "الفصل 2 · الاتجاه",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "system",
+                  "label": "الفصل 3 · النظام",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "motion",
+                  "label": "الفصل 4 · الحركة",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "result",
+                  "label": "الفصل 5 · ما أنتجه",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "note",
+                      "label": "العنوان الصغير (فوق الفصل)",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "title",
+                      "label": "عنوان الفصل",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "lead",
+                      "label": "النص",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    },
+                    {
+                      "name": "aside",
+                      "label": "ملاحظة جانبية",
+                      "widget": "object",
+                      "collapsed": false,
+                      "fields": [
+                        {
+                          "name": "ar",
+                          "label": "بالعربية",
+                          "widget": "text",
+                          "required": true
+                        },
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "widget": "text",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "close",
+              "label": "الجملة الختامية",
+              "widget": "object",
+              "collapsed": false,
+              "fields": [
+                {
+                  "name": "ar",
+                  "label": "بالعربية",
+                  "widget": "text",
+                  "required": true
+                },
+                {
+                  "name": "en",
+                  "label": "English",
+                  "widget": "text",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

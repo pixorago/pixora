@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cms/
+Disallow: /_leads/
+Disallow: /_lib/
+Disallow: /lead.php
+
+Sitemap: https://zaokalyamamah.online/sitemap.xml
