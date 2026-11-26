@@ -141,5 +141,5 @@ Options -Indexes
   </IfModule>
 </FilesMatch>
 <IfModule mod_rewrite.c>
-  RewriteRule ^(docs|\.git)(/|$) - [F,L]
+  RewriteRule ^(docs|project-docs|\.git)(/|$) - [F,L]
 </IfModule>
