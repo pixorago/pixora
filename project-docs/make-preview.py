@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build the GitHub Pages preview into ./docs from the production files in the repo root.
 
-Usage (from the repo root):   python3 project-docs/make-preview.py /pixora
-  The argument is the URL path GitHub Pages serves the repo under (/<repo-name>).
+Usage (from the repo root):   python3 project-docs/make-preview.py /pixora https://pixorago.github.io
+  1st argument: URL path GitHub Pages serves the repo under (/<repo-name>).
+  2nd argument (optional): the Pages origin. When given, canonical / og:url / og:image /
+  twitter:image / JSON-LD are pointed at the preview, so a shared preview link shows its image.
 
 Why: the production site uses root paths (/assets/...). Under github.io/<org>/<repo>/ those
 break, so this copies the site and prefixes every root path. Production files are never touched.
@@ -12,6 +14,7 @@ Then in GitHub: Settings > Pages > Deploy from a branch > main > /docs.
 """
 import os, re, shutil, sys
 prefix=sys.argv[1].rstrip('/') if len(sys.argv)>1 else '/pixora'
+origin=sys.argv[2].rstrip('/') if len(sys.argv)>2 else ''
 if not prefix.startswith('/'): prefix='/'+prefix
 SKIP_DIRS={'docs','project-docs','admin','_lib','_leads','cms','.git'}
 SKIP_FILES={'.htaccess','.gitignore','.gitattributes','README.md','lead.php','robots.txt','sitemap.xml'}
@@ -25,6 +28,9 @@ def fix_url(u):
 ATTR=re.compile(r'\b(href|src|poster|action|data-film-[a-z0-9]+)="(/[^"]*)"')
 SRCSET=re.compile(r'\bsrcset="([^"]*)"')
 def fix_html(s):
+    if origin:
+        m=re.search(r'<link rel="canonical" href="(https?://[^/"]+)',s)
+        if m: s=s.replace(m.group(1),origin+prefix)
     s=ATTR.sub(lambda m:f'{m.group(1)}="{fix_url(m.group(2))}"',s)
     s=SRCSET.sub(lambda m:'srcset="'+', '.join(' '.join([fix_url(p.split()[0])]+p.split()[1:]) for p in m.group(1).split(','))+'"',s)
     if 'name="robots"' not in s:

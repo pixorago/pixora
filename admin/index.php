@@ -515,7 +515,7 @@ $csrf = e($_SESSION['csrf']);
   <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="dark" />
   <title>لوحة الطلبات — Pixora</title>
-  <link rel="stylesheet" href="/assets/site.91b3278d47.css" />
+  <link rel="stylesheet" href="/assets/site.cc0aa1265a.css" />
   <style>
     @layer components {
       body { min-block-size: 100svh; }

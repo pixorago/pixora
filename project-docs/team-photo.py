@@ -3,6 +3,7 @@
 
 Usage:  python3 project-docs/team-photo.py INPUT.png NAME --eye-y 520
   NAME     file stem, e.g. muhalab  ->  assets/team/muhalab-400.webp and -800.webp
+  --eye-x/--crop-w  optional zoom: face column and crop width, for full-body or wide photos
   --eye-y  pixel row of the eye line in the ORIGINAL photo (so every face sits at
            the same height in the 4:5 frame)
 
@@ -18,11 +19,18 @@ from PIL import Image, ImageOps, ImageEnhance
 
 BLACK=(0x14,0x14,0x14); LIGHT=(0xF6,0xF1,0xE3)
 ap=argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('name')
-ap.add_argument('--eye-y',type=int,required=True); a=ap.parse_args()
+ap.add_argument('--eye-y',type=int,required=True)
+ap.add_argument('--eye-x',type=int,help='pixel column of the face centre (only with --crop-w)')
+ap.add_argument('--crop-w',type=int,help='width in source pixels of the crop box, to zoom into full-body or wide photos')
+a=ap.parse_args()
 im=ImageOps.exif_transpose(Image.open(a.src)).convert('RGB')
-W,H=im.size; ch=int(W*1.25)
-if ch>H: ch=H; cw=int(H/1.25); x0=(W-cw)//2; W2=cw
-else: x0=0; W2=W
+W,H=im.size
+if a.crop_w:
+    W2=min(a.crop_w,W); ch=min(int(W2*1.25),H); W2=int(ch/1.25)
+    cx=a.eye_x if a.eye_x is not None else W//2
+    x0=max(0,min(W-W2,cx-W2//2))
+elif int(W*1.25)>H: ch=H; W2=int(H/1.25); x0=(W-W2)//2
+else: ch=int(W*1.25); x0=0; W2=W
 top=max(0,min(H-ch,int(a.eye_y-0.38*ch)))
 im=im.crop((x0,top,x0+W2,top+ch))
 g=ImageOps.autocontrast(ImageOps.grayscale(im),cutoff=1)

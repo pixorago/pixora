@@ -30,13 +30,14 @@
 التفاصيل الكاملة للمراجعة: `project-docs/REVIEW.md`
 
 ## إضافة عضو جديد للفريق
-1. جهّز الصورة بنفس المعالجة الثابتة: `python3 project-docs/team-photo.py الصورة.png اسم-العضو --eye-y رقم` (الرقم = صف العينين في الصورة الأصلية)، فتُنشأ `assets/team/اسم-العضو-400.webp` و`-800.webp`.
-2. انسخ كتلة `c-team` في `about.html` (وفي أي صفحة تعرض الفريق) وغيّر الصورة والاسم والمسمى بالعربي والإنجليزي.
-3. روابط الشخص الشخصية تُوضع في بطاقته فقط.
+1. الصورة بنفس المعالجة الثابتة: `python3 project-docs/team-photo.py الصورة.jpg اسم-العضو --eye-y رقم` (الرقم = صف العينين في الصورة الأصلية). للصور الواسعة أو الكاملة أضف `--eye-x رقم --crop-w رقم` للتقريب على الوجه. تُنشأ `assets/team/اسم-العضو-400.webp` و`-800.webp`.
+2. انسخ بطاقة `c-team` داخل `c-team-list` (في كل صفحة، أو اطلب توليدها من Claude) وغيّر الصورة والاسم والمسمى بالعربي والإنجليزي.
+3. روابط التواصل تُضاف كأيقونات `c-social-icon` داخل البطاقة، لا كنص.
+4. أعد توليد المعاينة: `python3 project-docs/make-preview.py /pixora https://pixorago.github.io`.
 
 ## المعاينة على GitHub Pages
 - الرابط: `https://pixorago.github.io/pixora/` — الإعداد: Settings ← Pages ← Deploy from a branch ← `main` ← مجلد `/docs`.
-- تُولَّد من ملفات الجذر بالأمر: `python3 project-docs/make-preview.py /pixora` (يضيف `/pixora` لكل المسارات ويستبعد PHP والأدمن).
+- تُولَّد من ملفات الجذر بالأمر: `python3 project-docs/make-preview.py /pixora https://pixorago.github.io` (يضيف `/pixora` لكل المسارات ويستبعد PHP والأدمن).
 - كل صفحاتها `noindex` حتى لا تنافس الموقع الحقيقي في جوجل.
 - لا تعمل فيها: ملفات PHP ولوحة الأدمن وتحويلات `.htaccess`. اختبار كامل يكون على Hostinger.
 - أعد توليدها بعد أي تعديل على الموقع، قبل الـ commit.
