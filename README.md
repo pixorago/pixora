@@ -41,3 +41,10 @@
 - كل صفحاتها `noindex` حتى لا تنافس الموقع الحقيقي في جوجل.
 - لا تعمل فيها: ملفات PHP ولوحة الأدمن وتحويلات `.htaccess`. اختبار كامل يكون على Hostinger.
 - أعد توليدها بعد أي تعديل على الموقع، قبل الـ commit.
+
+## الفيلم التعريفي
+- يظهر في `about.html` بعد المقدمة وقبل الفريق. الملفات في `assets/film/`: الفيديو المضغوط 720p (`pixora-identity-720.mp4`) وغلافان أفقيان (`poster-ar.webp` و`poster-en.webp`).
+- الفيديو يُرفع مع الموقع ولا يُضمَّن من يوتيوب أو فيميو (سياسة الأمان `default-src 'self'` تحجبهما).
+- لإعادة توليد الغلافين: `python3 project-docs/make-film-poster.py`.
+- لضغط فيديو جديد: `ffmpeg -i الأصل.mp4 -vf scale=1280:720 -c:v libx264 -crf 26 -profile:v main -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k out.mp4`
+- ما زال ينقصه ملفا ترجمة (WebVTT) عربي وإنجليزي؛ يحتاجان نص التعليق مع التوقيت.
