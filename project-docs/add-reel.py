@@ -16,10 +16,10 @@ import sys, os, re, glob, base64, subprocess
 from playwright.sync_api import sync_playwright
 from PIL import Image
 SERV={ # label EN/AR, headline EN (2 lines), headline AR (2 lines)
- 'branding':('Branding & Design','الهوية والتصميم',('Build a brand','people recognize.'),('ابنِ علامة','يتعرّف عليها الناس.')),
- 'websites':('Websites','المواقع الإلكترونية',('Build a digital experience','that works.'),('ابنِ تجربة رقمية','تؤدي عملها.')),
- 'social':('Social Media','التواصل الاجتماعي',('Stay active, consistent','and connected.'),('حضور مستمر','ومتّصل بجمهورك.')),
- 'marketing':('Digital Marketing & Ads','التسويق الرقمي والإعلانات',('Reach the right people.','At the right moment.'),('اصل إلى الجمهور الصحيح.','في اللحظة الصحيحة.')),
+ 'branding':('Branding & Design','الهوية والتصميم',('Every brand','starts with a dot.'),('كل علامة','تبدأ بنقطة.')),
+ 'websites':('Websites','المواقع الإلكترونية',('From a line of code','to a site that works.'),('من سطر كود','إلى موقع يعمل.')),
+ 'social':('Social Media Management','إدارة وسائل التواصل',('A constant presence,','connected to your audience.'),('حضور مستمر','ومتّصل بجمهورك.')),
+ 'marketing':('Digital Marketing & Ads','التسويق الرقمي والإعلانات',('The right audience.','At the right moment.'),('الجمهور الصحيح.','في اللحظة الصحيحة.')),
  'integrated':('One Digital Partner','شريك رقمي واحد',('Everything your business needs.','Connected in one system.'),('كل ما يحتاجه عملك.','متصل في نظام واحد.')),
 }
 if len(sys.argv)<3 or sys.argv[1] not in SERV: sys.exit(__doc__)
