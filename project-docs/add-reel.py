@@ -20,7 +20,7 @@ SERV={ # label EN/AR, headline EN (2 lines), headline AR (2 lines)
  'websites':('Websites','المواقع الإلكترونية',('From a line of code','to a site that works.'),('من سطر كود','إلى موقع يعمل.')),
  'social':('Social Media Management','إدارة وسائل التواصل',('A constant presence,','connected to your audience.'),('حضور مستمر','ومتّصل بجمهورك.')),
  'marketing':('Digital Marketing & Ads','التسويق الرقمي والإعلانات',('The right audience.','At the right moment.'),('الجمهور الصحيح.','في اللحظة الصحيحة.')),
- 'integrated':('One Digital Partner','شريك رقمي واحد',('Everything your business needs.','Connected in one system.'),('كل ما يحتاجه عملك.','متصل في نظام واحد.')),
+ 'integrated':('Get to Know Us','تعرّف علينا',('Four services.','One team.'),('أربع خدمات.','فريق واحد.')),
 }
 if len(sys.argv)<3 or sys.argv[1] not in SERV: sys.exit(__doc__)
 slug,src=sys.argv[1],sys.argv[2]; lab_en,lab_ar,h_en,h_ar=SERV[slug]
@@ -60,7 +60,7 @@ with sync_playwright() as p:
 def sp(en,ar): return f'<span data-lang-copy="en">{en}</span><span data-lang-copy="ar" lang="ar">{ar}</span>'
 def vid(lang,label):
     return f'<div data-lang-copy="{lang}"{" lang=\"ar\"" if lang=="ar" else ""}><video class="c-reel__video" controls preload="none" playsinline width="720" height="1280" poster="/assets/reels/{slug}-poster-{lang}.webp" aria-label="{label}"><source src="/assets/reels/{slug}.mp4" type="video/mp4" /></video></div>'
-SECTION=f'''<section class="l-section l-section--tight c-reel" aria-labelledby="reel-title">
+SECTION=f'''<section class="l-section l-section--tight c-reel" id="reel" aria-labelledby="reel-title">
       <div class="l-container">
         <div class="c-reel__head">
           <p class="t-label c-detail__eyebrow">{sp("Reel","ريل")}</p>
@@ -73,7 +73,7 @@ SECTION=f'''<section class="l-section l-section--tight c-reel" aria-labelledby="
       </div>
     </section>'''
 page=f'services/{slug}.html'; s=open(page,encoding='utf-8').read()
-s=re.sub(r'\n?[ \t]*<section class="l-section l-section--tight c-reel".*?</section>\n?','\n',s,flags=re.S)
+s=re.sub(r'\n?[ \t]*<section class="l-section l-section--tight c-reel"[^>]*>.*?</section>\n?','\n',s,flags=re.S)
 i=s.index('c-svc__lead-in'); e=s.index('</section>',i)+len('</section>')
 s=s[:e]+'\n\n    '+SECTION+s[e:]
 open(page,'w',encoding='utf-8').write(s); print('reel added to',page,'|',os.path.getsize(f'assets/reels/{slug}.mp4')//1024,'KB')
