@@ -577,51 +577,6 @@
           
         </div>
       </section>
-      <section class="l-section l-section--tight c-svc__addons" aria-labelledby="addons-title">
-        <div class="l-container">
-          <header class="c-svc__head">
-            <p class="t-label c-detail__eyebrow"><span data-lang-copy="en">Add-ons</span><span data-lang-copy="ar" lang="ar">إضافات</span></p>
-            <h2 class="c-svc__h2" id="addons-title"><span data-lang-copy="en">Add what you need, when you need it.</span><span data-lang-copy="ar" lang="ar">أضف ما تحتاجه، حين تحتاجه.</span></h2>
-          </header>
-          <div class="c-addons">
-            <details class="c-addons__group" data-reveal-group open>
-              <summary class="c-addons__summary">
-                <h3 class="t-label c-addons__category">
-                <span><span data-lang-copy="en">Digital</span><span data-lang-copy="ar" lang="ar">الرقمي</span></span>
-                <span class="c-addons__count" aria-hidden="true">2</span>
-                <span class="u-visually-hidden"><span><span data-lang-copy="en">2 add-ons</span><span data-lang-copy="ar" lang="ar">إضافتان</span></span></span>
-                  <span class="c-addons__mark" aria-hidden="true"></span>
-                </h3>
-              </summary>
-              <ul class="c-addons__grid" role="list">
-              <li class="c-addon">
-                <span class="c-addon__index" aria-hidden="true">07</span>
-                <span class="c-addon__name"><span data-lang-copy="en">Additional landing page</span><span data-lang-copy="ar" lang="ar">Landing Page إضافية</span></span>
-                <span class="c-addon__price">
-                  <span class="c-addon__from" data-i18n="priceFrom">From</span>
-                  <span class="c-addon__figure">
-                    <span class="c-addon__amount">120</span>
-                    <span class="c-addon__currency" data-i18n="currency">USD</span>
-                  </span>
-                </span>
-              </li>
-              <li class="c-addon">
-                <span class="c-addon__index" aria-hidden="true">08</span>
-                <span class="c-addon__name"><span data-lang-copy="en">Additional website page</span><span data-lang-copy="ar" lang="ar">صفحة Website إضافية</span></span>
-                <span class="c-addon__price">
-                  <span class="c-addon__from" data-i18n="priceFrom">From</span>
-                  <span class="c-addon__figure">
-                    <span class="c-addon__amount">70</span>
-                    <span class="c-addon__currency" data-i18n="currency">USD</span>
-                  </span>
-                </span>
-              </li>
-              </ul>
-            </details>
-          </div>
-          <p class="c-detail__more"><a class="c-link" href="/pixora/pricing#add-ons"><span><span data-lang-copy="en">Every add-on and its price</span><span data-lang-copy="ar" lang="ar">كل الإضافات وأسعارها</span></span><svg class="c-btn__icon u-flip-rtl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg></a></p>
-        </div>
-      </section>
       <section class="l-section l-section--tight c-svc__next" aria-labelledby="next-title">
         <div class="l-container">
           <div class="c-quote" data-reveal>
@@ -635,7 +590,8 @@
             </div>
           </div>
           <h2 class="t-label c-svc__more-title"><span data-lang-copy="en">Other services</span><span data-lang-copy="ar" lang="ar">خدمات أخرى</span></h2>
-          <ul class="c-svc-cards c-svc-cards--four" role="list" data-reveal-group>
+          <div class="c-rail" data-rail>
+            <ul class="c-svc-cards c-svc-cards--rail" role="list" tabindex="0" aria-label="Other services — خدمات أخرى" data-rail-track>
             <li class="c-svc-card">
               <a class="c-svc-card__link" href="/pixora/services/branding">
                 <span class="c-svc-card__media" style="view-transition-name: svc-branding"><img src="/pixora/assets/svc-branding.webp" srcset="/pixora/assets/svc-branding-800.webp 800w, /pixora/assets/svc-branding-1200.webp 1200w, /pixora/assets/svc-branding.webp 1600w" sizes="(min-width: 64em) 40rem, 100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></span>
@@ -689,6 +645,12 @@
               </a>
             </li>
           </ul>
+            <div class="c-rail__bar" data-rail-bar hidden>
+            <span class="c-rail__progress" aria-hidden="true"><i></i></span>
+            <button class="c-slides__btn u-flip-rtl" type="button" data-rail-prev aria-label="Previous — السابق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" /></svg></button>
+            <button class="c-slides__btn u-flip-rtl" type="button" data-rail-next aria-label="Next — التالي"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" /></svg></button>
+          </div>
+          </div>
         </div>
       </section>
     </main>

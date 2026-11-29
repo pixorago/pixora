@@ -367,7 +367,8 @@
             </div>
           </div>
           <h2 class="t-label c-svc__more-title"><span data-lang-copy="en">Other services</span><span data-lang-copy="ar" lang="ar">خدمات أخرى</span></h2>
-          <ul class="c-svc-cards c-svc-cards--four" role="list" data-reveal-group>
+          <div class="c-rail" data-rail>
+            <ul class="c-svc-cards c-svc-cards--rail" role="list" tabindex="0" aria-label="Other services — خدمات أخرى" data-rail-track>
             <li class="c-svc-card">
               <a class="c-svc-card__link" href="/services/branding">
                 <span class="c-svc-card__media" style="view-transition-name: svc-branding"><img src="/assets/svc-branding.webp" srcset="/assets/svc-branding-800.webp 800w, /assets/svc-branding-1200.webp 1200w, /assets/svc-branding.webp 1600w" sizes="(min-width: 64em) 40rem, 100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></span>
@@ -421,6 +422,12 @@
               </a>
             </li>
           </ul>
+            <div class="c-rail__bar" data-rail-bar hidden>
+            <span class="c-rail__progress" aria-hidden="true"><i></i></span>
+            <button class="c-slides__btn u-flip-rtl" type="button" data-rail-prev aria-label="Previous — السابق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" /></svg></button>
+            <button class="c-slides__btn u-flip-rtl" type="button" data-rail-next aria-label="Next — التالي"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" /></svg></button>
+          </div>
+          </div>
         </div>
       </section>
     </main>
