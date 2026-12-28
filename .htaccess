@@ -109,7 +109,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^work/$ /work [R=301,L]
   # FORWARD:START — addresses people type, or that used to exist, lead to the
   # page they meant (tests/router.php reads this block, so tests use it too).
-  RewriteRule ^work/talk-about-sudan/?$ /work [R=301,L]
+  RewriteRule ^work/(talk-about-sudan|brand-identity-systems|editorial-publication-design|information-design|digital-campaigns)/?$ /work [R=301,L]
   RewriteRule ^(portfolio|projects|case-studies|casestudies)/?$ /work [R=301,L,NC]
   RewriteRule ^(contact|contact-us)/?$ /#contact [R=301,L,NE,NC]
   RewriteRule ^services/?$ /#services [R=301,L,NE,NC]
