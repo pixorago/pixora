@@ -26,13 +26,13 @@ def fix_url(u):
     if re.match(r'^/work(?=$|[?#])',u): u='/work.html'+u[len('/work'):]
     return prefix+u
 ATTR=re.compile(r'\b(href|src|poster|action|data-film-[a-z0-9]+)="(/[^"]*)"')
-SRCSET=re.compile(r'\bsrcset="([^"]*)"')
+SRCSET=re.compile(r'\b((?:image)?srcset)="([^"]*)"')
 def fix_html(s):
     if origin:
         m=re.search(r'<link rel="canonical" href="(https?://[^/"]+)',s)
         if m: s=s.replace(m.group(1),origin+prefix)
     s=ATTR.sub(lambda m:f'{m.group(1)}="{fix_url(m.group(2))}"',s)
-    s=SRCSET.sub(lambda m:'srcset="'+', '.join(' '.join([fix_url(p.split()[0])]+p.split()[1:]) for p in m.group(1).split(','))+'"',s)
+    s=SRCSET.sub(lambda m:m.group(1)+'="'+', '.join(' '.join([fix_url(p.split()[0])]+p.split()[1:]) for p in m.group(2).split(','))+'"',s)
     if 'name="robots"' not in s:
         s=s.replace('<head>','<head>\n    <meta name="robots" content="noindex, nofollow" />',1)
     return s
