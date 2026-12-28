@@ -1,5 +1,5 @@
 /* =============================================================================
-   Campaign landing (/go) — views, WhatsApp, the lead form, and attribution.
+   Campaign landing (/go), views, WhatsApp, the lead form, and attribution.
 
    External rather than inline so the site's Content-Security-Policy
    (script-src 'self' + per-script hashes) needs no new hash.
@@ -8,7 +8,7 @@
    Attribution is read from the landing URL (utm_* and the ad platforms' click
    ids), kept for the visit in sessionStorage, and attached to:
      - the analytics events below (through window.plausible, which the site
-       already loads — the same `track()` shape as the main site's script);
+       already loads, the same `track()` shape as the main site's script);
      - the lead the form sends (hidden fields, so the team sees which ad a
        request came from);
      - a short reference code (PX-XXXXX) at the end of the WhatsApp message,
@@ -75,14 +75,14 @@
   const ROUTES = { '': 'home', top: 'home', work: 'work', contact: 'contact', sent: 'sent' };
   const STEP_PATH = { work: 'portfolio', contact: 'contact' };
   const TITLES = {
-    home: 'Pixora — علامتك. حضورك الرقمي. شريك واحد.',
-    work: 'أعمالنا — Pixora',
-    contact: 'تواصل معنا — Pixora',
-    sent: 'تم استلام طلبك — Pixora',
+    home: 'Pixora | علامتك. حضورك الرقمي. شريك واحد.',
+    work: 'أعمالنا | Pixora',
+    contact: 'تواصل معنا | Pixora',
+    sent: 'وصلنا طلبك | Pixora',
   };
 
   /* ---------------------------------------------------------------------------
-     Storage — every access guarded: private mode and blocked storage throw.
+     Storage, every access guarded: private mode and blocked storage throw.
      ------------------------------------------------------------------------ */
   const session = {
     get(key) { try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch { return null; } },
@@ -161,7 +161,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     Analytics — the main site's track() shape, plus attribution.
+     Analytics, the main site's track() shape, plus attribution.
      ------------------------------------------------------------------------ */
   let visit;
   function track(name, props = {}) {
@@ -183,7 +183,7 @@
   }
 
   /* ---------------------------------------------------------------------------
-     WhatsApp — a natural first message, carrying context in plain words.
+     WhatsApp, a natural first message, carrying context in plain words.
      ------------------------------------------------------------------------ */
   let lastLead = null;
 
@@ -194,13 +194,13 @@
       ? `وصلت إليكم من إعلانكم${platform ? ` على ${platform}` : ''}`
       : 'وصلت إليكم من موقعكم';
     const saw = visit.path.includes('portfolio') ? ' واطّلعت على أعمالكم' : '';
-    return `${via}${offer ? ` بخصوص ${offer}` : ''}${saw}، وأودّ التحدث عن مشروعي.`;
+    return `${via}${offer ? ` بخصوص ${offer}` : ''}${saw}، وأود التحدث عن مشروعي.`;
   }
 
   function waMessage(kind) {
-    const lines = ['مرحبًا بيكسورا،'];
+    const lines = ['مرحباً بيكسورا،'];
     if (kind === 'sent' && lastLead) {
-      lines.push(`أرسلت طلبي الآن من الموقع باسم ${lastLead.name} بخصوص ${SERVICES[lastLead.service] || 'مشروعي'}، وأودّ متابعة الحديث هنا.`);
+      lines.push(`أرسلت طلبي الآن من الموقع باسم ${lastLead.name} بخصوص ${SERVICES[lastLead.service] || 'مشروعي'}، وأود متابعة الحديث هنا.`);
     } else if (kind === 'fallback' && lastLead) {
       lines.push(`${arrivalLine()}`, '');
       lines.push(`الاسم: ${lastLead.name}`);
@@ -313,7 +313,7 @@
     name: (v) => (v.trim().length < 2 ? 'اكتب اسمك من فضلك.' : ''),
     whatsapp: (v) => {
       if (!v.trim()) return 'اكتب رقم واتساب لنتواصل معك عليه.';
-      return /^\+?\d{8,15}$/.test(normalisePhone(v)) ? '' : 'تأكد من الرقم — اكتبه مع رمز الدولة، مثل ‎+966 5X XXX XXXX‎.';
+      return /^\+?\d{8,15}$/.test(normalisePhone(v)) ? '' : 'تأكد من الرقم، اكتبه مع رمز الدولة، مثل ‎+966 5X XXX XXXX‎.';
     },
     location: (v) => (v.trim().length < 2 ? 'اكتب الدولة أو المدينة.' : ''),
     service: (v) => (v ? '' : 'اختر نوع الخدمة المطلوبة.'),
@@ -399,7 +399,7 @@
 
       status.hidden = true;
       submit.setAttribute('aria-busy', 'true');
-      label.textContent = 'جارٍ الإرسال…';
+      label.textContent = 'جار الإرسال…';
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 15000);
       let ok = false;
@@ -424,7 +424,7 @@
         track('enquiry_sent', { service: lastLead.service, path: visit.path || '(none)' });
         session.set('pixora:sent', true);
         const greeting = document.querySelector('[data-sent-name]');
-        if (greeting) greeting.textContent = `شكرًا ${lastLead.name}، وصلنا طلبك. `;
+        if (greeting) greeting.textContent = `شكراً ${lastLead.name}، وصلنا طلبك. `;
         refreshWhatsApp();
         form.reset();
         // Replace, so Back from the confirmation does not return to a form

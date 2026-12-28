@@ -125,7 +125,8 @@ if (length($name) < 2)                       $errors['name'] = 'required';
 if ($isSite) {
     // WhatsApp is optional here; if given, it must be a number.
     if ($phone !== '' && !preg_match('/^\+?\d{8,15}$/', $phone)) $errors['whatsapp'] = 'invalid';
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'invalid';
+    // One way to reply is enough: an email address or a WhatsApp number.
+    if ($email !== '' ? !filter_var($email, FILTER_VALIDATE_EMAIL) : $phone === '') $errors['email'] = 'invalid';
     if (length($message) < 2)                      $errors['message'] = 'required';
 } else {
     if (!preg_match('/^\+?\d{8,15}$/', $phone))  $errors['whatsapp'] = 'invalid';
@@ -208,21 +209,21 @@ $host = preg_replace('/[^a-z0-9.-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost')
 $host = preg_replace('/^www\./i', '', $host);
 $waLink = 'https://wa.me/' . ltrim($phone, '+');
 if ($isSite) {
-    $subject = 'رسالة من الموقع — ' . $name . ' — ' . ($aboutLabel !== '' ? $aboutLabel : 'استفسار عام');
+    $subject = 'رسالة من الموقع | ' . $name . ' | ' . ($aboutLabel !== '' ? $aboutLabel : 'استفسار عام');
     $lines = [
         'رسالة جديدة من نموذج التواصل في الموقع',
         '',
         'الاسم: ' . $name,
-        'البريد: ' . $email,
-        'واتساب: ' . ($phone !== '' ? $phone . '  (' . $waLink . ')' : '—'),
+        'البريد: ' . ($email !== '' ? $email : 'لم يُكتب'),
+        'واتساب: ' . ($phone !== '' ? $phone . '  (' . $waLink . ')' : 'لا يوجد'),
         'بخصوص: ' . ($aboutLabel !== '' ? $aboutLabel : 'استفسار عام'),
         '',
         $message,
         '',
-        '— مصدر الطلب —',
+        'مصدر الطلب:',
     ];
 } else {
-$subject = 'طلب جديد — ' . $name . ' — ' . SERVICES[$service];
+$subject = 'طلب جديد | ' . $name . ' | ' . SERVICES[$service];
 $lines = [
     'طلب جديد من صفحة الحملة',
     '',
@@ -230,20 +231,20 @@ $lines = [
     'واتساب: ' . $phone . '  (' . $waLink . ')',
     'الدولة / المدينة: ' . $location,
     'الخدمة: ' . SERVICES[$service],
-    'ملاحظة: ' . ($note !== '' ? $note : '—'),
+    'ملاحظة: ' . ($note !== '' ? $note : 'لا يوجد'),
     '',
-    '— مصدر الطلب —',
+    'مصدر الطلب:',
 ];
 }
 foreach ($tracking as $key => $value) {
-    $lines[] = str_pad($key, 9) . ': ' . ($value !== '' ? $value : '—');
+    $lines[] = str_pad($key, 9) . ': ' . ($value !== '' ? $value : 'لا يوجد');
 }
 $lines[] = 'received : ' . $receivedAt;
 $body = implode("\r\n", $lines);
 
 $headers = implode("\r\n", [
     'From: Pixora Website <no-reply@' . $host . '>',
-    ...($isSite ? ['Reply-To: ' . $email] : []),
+    ...($isSite && $email !== '' ? ['Reply-To: ' . $email] : []),
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
